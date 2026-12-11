@@ -1,7 +1,7 @@
 import pytest
 from app.importers.parsing import (
     parse_time, parse_day, parse_duration, parse_class_code,
-    check_date, parse_dates,
+    check_date, parse_dates, parse_semester
 )
 
 
@@ -101,7 +101,16 @@ def test_dates_bad():
         with pytest.raises(ValueError):
             parse_dates(bad)
 
+def test_semester():
+    assert parse_semester("S1C") == 1
+    assert parse_semester("s2c") == 2
+
+
+def test_semester_bad():
+    for bad in ["", "X2C", "SC"]:
+        with pytest.raises(ValueError):
+            parse_semester(bad)
 
 def test_dates_none():
     with pytest.raises(ValueError):
-        parse_dates(None)
+        parse_dates(None)  # type: ignore[arg-type]

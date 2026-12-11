@@ -1,2 +1,3 @@
-class_code,unit_name,year,activity_type,group,activity,day,start,duration,campus,location,dates
+﻿class_code,unit_name,year,activity_type,group,activity,day,start,duration,campus,location,dates
 SOFT2412-S2C-ND-CC,Agile Software Development Practices,2026,Tutorial,Tutorial,01,Thu,08:00,2 hrs,"Camperdown/Darlington, Sydney",J12.04.457-VR.The School of Information Technologies.SIT Computer Lab 457-VR,"6/8-24/9, 8/10-5/11"
+SOFT2412-S2C-ND-CC,Agile Software Development Practices,2026,Tutorial,Tutorial,02,Fri,10:00,2 hrs,"Camperdown/Darlington, Sydney",Room B,"6/8-24/9, 8/10-5/11"

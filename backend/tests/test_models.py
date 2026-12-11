@@ -5,17 +5,6 @@ from sqlalchemy.exc import IntegrityError
 from app.db import SessionLocal
 from app.models import Unit, Activity, Timeslot
 
-
-@pytest.fixture
-def db():
-    session = SessionLocal()
-    try:
-        yield session
-    finally:
-        session.rollback()  # nothing is committed, so tests leave no data behind
-        session.close()
-
-
 def make_unit():
     return Unit(code="TEST1001", name="Test Unit", year=2099)
 
@@ -138,9 +127,12 @@ def test_cascade_delete(db):
     unit.activities.append(activity)
     db.add(unit)
     db.flush()
+    unit_id, activity_id = unit.id, activity.id
 
     db.delete(unit)
     db.flush()
 
-    assert db.scalar(select(func.count()).select_from(Activity)) == 0
-    assert db.scalar(select(func.count()).select_from(Timeslot)) == 0
+    n_act = db.scalar(select(func.count()).select_from(Activity).where(Activity.unit_id == unit_id))
+    n_slot = db.scalar(select(func.count()).select_from(Timeslot).where(Timeslot.activity_id == activity_id))
+    assert n_act == 0
+    assert n_slot == 0

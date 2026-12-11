@@ -3,6 +3,7 @@ import re
 
 _DURATION_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(hrs?|hours?|mins?|minutes?)")
 _DATE_RE = re.compile(r"(\d{1,2})/(\d{1,2})(?:-(\d{1,2})/(\d{1,2}))?")  # e.g. 6/8-24/9 or 8/10
+_SESSION_RE = re.compile(r"S(\d)")
 
 def parse_duration(duration: str, min_minutes: int = 15, max_minutes: int = 480) -> int:
     # 2 hrs' -> 120. '1.5 hrs' -> 90. '50 mins' -> 50.
@@ -16,6 +17,12 @@ def parse_duration(duration: str, min_minutes: int = 15, max_minutes: int = 480)
     if not (min_minutes <= minutes <= max_minutes):
         raise ValueError(f"Duration {duration!r} ({minutes} mins) is outside {min_minutes}-{max_minutes} mins.")
     return minutes
+
+def parse_semester(session: str) -> int:
+    m = _SESSION_RE.match(session.strip().upper())
+    if not m:
+        raise ValueError(f"Cannot get semester from session: {session!r}")
+    return int(m.group(1))
 
 def parse_time(time : str) -> int:
     if not time:
